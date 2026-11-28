@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17152d">
+<title>KIM AI STUDIO 0.5</title>
+<style>
+:root{--bg:#10101d;--panel:#1b1b30;--panel2:#24243d;--ink:#f6f4ff;--muted:#b8b5cf;--pink:#ff5fa2;--violet:#9b8cff;--line:#393852}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#30204b 0,#10101d 42%);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;text-align:center}header .logo{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--pink),var(--violet));font-weight:900;font-size:23px;box-shadow:0 8px 28px #ff5fa233}
+h1{font-size:25px;margin:12px 0 4px;letter-spacing:.4px}header p{margin:0;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:0 14px 34px}.card{background:#1b1b30ed;border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0;box-shadow:0 12px 28px #0003}
+h2{font-size:17px;margin:0 0 13px}.sub{color:var(--muted);font-size:13px;margin:-6px 0 12px}
+label{display:block;font-weight:650;margin:12px 0 7px}input,select,textarea{width:100%;border:1px solid #494663;border-radius:11px;padding:12px;background:#111123;color:var(--ink);font:inherit}textarea{min-height:90px;resize:vertical}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upload{border:1px dashed #777092;border-radius:13px;padding:13px;background:#141427;text-align:center;min-height:128px}.upload input{padding:8px;font-size:12px;margin-top:9px}.preview{max-width:100%;max-height:170px;object-fit:contain;border-radius:8px;margin-top:8px;display:none}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:750;font-size:15px;cursor:pointer}
+.primary{width:100%;color:#160f26;background:linear-gradient(100deg,#ff78ad,#a99aff);margin-top:14px}
+.secondary{background:#302e4c;color:var(--ink);border:1px solid #55516f}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+#output{white-space:pre-wrap;line-height:1.55;background:#111123;border:1px solid var(--line);padding:14px;border-radius:12px;min-height:90px}
+.notice{font-size:13px;color:#e7dfff;background:#30264b;border:1px solid #5b4a83;padding:12px;border-radius:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 20px 25px}
+@media(max-width:480px){.uploads{grid-template-columns:1fr}header{padding-top:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">K</div>
+ <h1>KIM AI STUDIO</h1>
+ <p>Phiên bản giao diện 0.5 · Trợ lý nội dung quảng cáo đa ngành</p>
+</header>
+<main>
+ <section class="card">
+  <h2>1. Tải hình ảnh lên</h2>
+  <p class="sub">Chọn ảnh người mẫu và/hoặc ảnh sản phẩm. Có thể bỏ trống một mục.</p>
+  <div class="uploads">
+   <div class="upload"><strong>Ảnh người mẫu</strong><input id="modelFile" type="file" accept="image/*"><img id="modelPreview" class="preview" alt="Xem trước ảnh người mẫu"></div>
+   <div class="upload"><strong>Ảnh sản phẩm</strong><input id="productFile" type="file" accept="image/*"><img id="productPreview" class="preview" alt="Xem trước ảnh sản phẩm"></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>2. Thông tin quảng cáo</h2>
+  <label for="industry">Ngành hàng</label>
+  <select id="industry">
+   <option>Để KIM AI STUDIO tự đề xuất</option><option>Thời trang</option><option>Mỹ phẩm và làm đẹp</option><option>Đồ gia dụng</option><option>Ẩm thực và đồ uống</option><option>Công nghệ và điện tử</option><option>Nội thất</option><option>Mẹ và bé</option><option>Khác</option>
+  </select>
+  <label for="productName">Tên sản phẩm / thương hiệu</label><input id="productName" placeholder="Ví dụ: Áo sơ mi nữ, máy xay mini...">
+  <label for="sellingPoint">Điểm nổi bật cần quảng bá</label><textarea id="sellingPoint" placeholder="Ví dụ: chất liệu mềm, thiết kế đẹp, dễ sử dụng..."></textarea>
+  <label for="style">Phong cách video</label>
+  <select id="style"><option>Tự động chọn phong cách phù hợp</option><option>Sang trọng, cao cấp</option><option>Trẻ trung, năng động</option><option>Tự nhiên, gần gũi</option><option>Chuyên nghiệp, hiện đại</option><option>Ấm áp, gia đình</option></select>
+  <label for="voice">Giọng đọc</label><select id="voice"><option>Nữ miền Nam</option><option>Nữ miền Bắc</option><option>Nữ miền Trung</option><option>Nam miền Nam</option><option>Nam miền Bắc</option><option>Không cần lời đọc</option></select>
+  <label for="duration">Thời lượng mong muốn</label><select id="duration"><option>15 giây</option><option>30 giây</option><option>45 giây</option><option>60 giây</option></select>
+ </section>
+ <section class="card">
+  <h2>3. Thiết lập đầu ra</h2>
+  <label for="ratio">Tỷ lệ khung hình</label><select id="ratio"><option>9:16 (TikTok / Reels / Shorts)</option><option>1:1 (bài đăng vuông)</option><option>16:9 (YouTube / màn hình ngang)</option></select>
+  <label for="quality">Chất lượng mục tiêu</label><select id="quality"><option>Full HD 1080p</option><option>HD 720p</option></select>
+  <button class="primary" id="generate">TẠO KỊCH BẢN QUẢNG CÁO</button>
+ </section>
+ <section class="card">
+  <h2>4. Kịch bản và câu lệnh AI</h2>
+  <p class="sub">Kết quả được tạo ngay trên thiết bị để bạn sao chép sang công cụ AI tạo ảnh/video.</p>
+  <div id="output">Kịch bản quảng cáo sẽ xuất hiện ở đây sau khi bạn bấm “Tạo kịch bản quảng cáo”.</div>
+  <div class="actions" style="margin-top:12px"><button class="secondary" id="copy">Sao chép nội dung</button><button class="secondary" id="download">Tải kịch bản .txt</button></div>
+ </section>
+ <div class="notice"><strong>Lưu ý quan trọng:</strong> Bản 0.5 hiện là giao diện tạo kịch bản và câu lệnh AI. Chức năng tải ảnh chỉ xem trước ảnh trên điện thoại; bản này chưa kết nối dịch vụ AI để tự tạo ảnh/video hoặc xuất MP4. Muốn tạo video thực tế cần tích hợp máy chủ và dịch vụ AI; sẽ không tự đăng ký gói hay phát sinh chi phí khi chưa có sự đồng ý của bạn.</div>
+</main>
+<footer>KIM AI STUDIO · Bản giao diện khởi đầu 0.5</footer>
+<script>
+const $=id=>document.getElementById(id);
+function preview(inputId,imgId){$(inputId).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=$(imgId);img.src=URL.createObjectURL(f);img.style.display='block';});}
+preview('modelFile','modelPreview');preview('productFile','productPreview');
+let result='';
+$('generate').addEventListener('click',()=>{
+ const industry=$('industry').value,name=$('productName').value.trim()||'sản phẩm được cung cấp',points=$('sellingPoint').value.trim()||'làm nổi bật công dụng, thiết kế và lợi ích thực tế',style=$('style').value,voice=$('voice').value,duration=$('duration').value,ratio=$('ratio').value,quality=$('quality').value;
+ const hasModel=$('modelFile').files.length>0,hasProduct=$('productFile').files.length>0;
+ result=`KIM AI STUDIO – KỊCH BẢN QUẢNG CÁO\n\nNGÀNH HÀNG: ${industry}\nSẢN PHẨM: ${name}\nẢNH ĐÃ CHỌN: ${hasModel?'Có ảnh người mẫu':'Chưa chọn ảnh người mẫu'}; ${hasProduct?'Có ảnh sản phẩm':'Chưa chọn ảnh sản phẩm'}\nPHONG CÁCH: ${style}\nTHỜI LƯỢNG: ${duration}\nTỶ LỆ: ${ratio}\nCHẤT LƯỢNG MỤC TIÊU: ${quality}\nGIỌNG ĐỌC: ${voice}\n\nÝ TƯỞNG NỘI DUNG\nMở đầu bằng một khung hình thu hút, giới thiệu ${name}. Tiếp theo trình bày rõ điểm nổi bật: ${points}. Kết thúc bằng lời mời người xem tìm hiểu hoặc đặt mua sản phẩm.\n\nLỜI THOẠI GỢI Ý\n“Bạn đang tìm kiếm ${name}? Hãy khám phá những điểm nổi bật của sản phẩm: ${points}. Thiết kế và trải nghiệm phù hợp cho nhu cầu hằng ngày. Tìm hiểu ngay hôm nay nhé!”\n\nCÂU LỆNH GỢI Ý CHO CÔNG CỤ TẠO VIDEO AI\nTạo video quảng cáo ${duration}, khung hình ${ratio}, mục tiêu ${quality}. Ngành hàng: ${industry}. Sản phẩm: ${name}. Phong cách: ${style}. ${hasModel?'Sử dụng ảnh người mẫu đã tải lên làm tham chiếu, giữ nhất quán khuôn mặt và vóc dáng.':''} ${hasProduct?'Sử dụng ảnh sản phẩm đã tải lên làm tham chiếu, giữ đúng màu sắc, hình dáng và chi tiết sản phẩm.':''} ${points}. Chuyển động tự nhiên, hình ảnh chân thực, ánh sáng đẹp, bố cục rõ ràng, không làm biến dạng sản phẩm, không tự ý thêm chữ hoặc logo sai. Giọng đọc: ${voice}.`;
+ $('output').textContent=result;
+});
+$('copy').addEventListener('click',async()=>{if(!result){alert('Bạn hãy tạo kịch bản trước nhé.');return;}try{await navigator.clipboard.writeText(result);alert('Đã sao chép kịch bản.');}catch(e){alert('Thiết bị chưa cho phép sao chép tự động. Bạn có thể nhấn giữ phần nội dung để sao chép.');}});
+$('download').addEventListener('click',()=>{if(!result){alert('Bạn hãy tạo kịch bản trước nhé.');return;}const blob=new Blob([result],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KIM_AI_STUDIO_Kich_ban.txt';a.click();URL.revokeObjectURL(a.href);});
+</script>
+</body>
+</html>
